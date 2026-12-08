@@ -23,3 +23,8 @@ def test_position_rejects_overlapping_pieces() -> None:
     pieces[1] = bit(0)
     with pytest.raises(ValueError, match="disjoint"):
         Position(tuple(pieces))
+
+
+def test_position_normalises_color_enum() -> None:
+    position = Position(side_to_move=1)
+    assert position.side_to_move is Color.BLACK
