@@ -45,3 +45,11 @@ From strongest to weakest:
 
 Only levels 1--3 may close a proof. Levels 4--5 can order and guide search but
 cannot certify a result.
+
+Among proven losses the playing defender first maximises the attacker's
+practical difficulty (H_game), then estimated proof cost (H_proof).
+A separate optimal mate query maximises survival distance at defending nodes.
+The baseline solver ignores move-count and repetition draws. Adjudication can
+automatically score the current position drawn at 100 halfmoves or its third
+occurrence under an explicit policy. A standalone FEN supplies no prior history.
+Bare kings are the first certified dead-material class.
