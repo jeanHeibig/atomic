@@ -1,5 +1,6 @@
 """Atomic chess engine prototype."""
 
+from .apply import apply_move
 from .attacks import bishop_attacks, queen_attacks, rook_attacks
 from .bitboard import bit, parse_square, square_name
 from .explosion import blast_victims
@@ -15,6 +16,7 @@ __all__ = [
     "MoveKind",
     "PieceType",
     "Position",
+    "apply_move",
     "bishop_attacks",
     "bit",
     "blast_victims",

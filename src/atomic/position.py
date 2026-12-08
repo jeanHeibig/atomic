@@ -87,6 +87,15 @@ class Position:
     def board(self, color: Color, piece_type: PieceType) -> int:
         return self.pieces[piece_index(color, piece_type)]
 
+    def piece_at(self, square: int) -> tuple[Color, PieceType] | None:
+        """Return the piece on ``square``, or ``None`` when it is empty."""
+        square_mask = 1 << square
+        for color in Color:
+            for piece_type in PieceType:
+                if self.board(color, piece_type) & square_mask:
+                    return color, piece_type
+        return None
+
     def color_occupancy(self, color: Color) -> int:
         start = int(color) * PIECE_TYPE_COUNT
         return sum(self.pieces[start : start + PIECE_TYPE_COUNT])
