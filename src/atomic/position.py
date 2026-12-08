@@ -7,6 +7,14 @@ from enum import IntEnum
 
 from .bitboard import FULL_BOARD
 
+WHITE_KINGSIDE = 1 << 0
+WHITE_QUEENSIDE = 1 << 1
+BLACK_KINGSIDE = 1 << 2
+BLACK_QUEENSIDE = 1 << 3
+ALL_CASTLING_RIGHTS = (
+    WHITE_KINGSIDE | WHITE_QUEENSIDE | BLACK_KINGSIDE | BLACK_QUEENSIDE
+)
+
 
 class Color(IntEnum):
     WHITE = 0
@@ -46,6 +54,7 @@ class Position:
     fullmove_number: int = 1
 
     def __post_init__(self) -> None:
+        object.__setattr__(self, "side_to_move", Color(self.side_to_move))
         if len(self.pieces) != PIECE_BOARD_COUNT:
             raise ValueError(f"expected 12 piece bitboards, got {len(self.pieces)}")
         occupied = 0
@@ -57,8 +66,23 @@ class Position:
             occupied |= board
         if self.en_passant is not None and not 0 <= self.en_passant < 64:
             raise ValueError(f"invalid en-passant square: {self.en_passant}")
+        if self.castling_rights & ~ALL_CASTLING_RIGHTS:
+            raise ValueError(f"invalid castling rights: {self.castling_rights}")
         if self.halfmove_clock < 0 or self.fullmove_number < 1:
             raise ValueError("invalid move counters")
+
+    @classmethod
+    def from_fen(cls, fen: str) -> "Position":
+        """Build a position from a six-field FEN string."""
+        from .fen import parse_fen
+
+        return parse_fen(fen)
+
+    def fen(self) -> str:
+        """Return the canonical six-field FEN representation."""
+        from .fen import to_fen
+
+        return to_fen(self)
 
     def board(self, color: Color, piece_type: PieceType) -> int:
         return self.pieces[piece_index(color, piece_type)]

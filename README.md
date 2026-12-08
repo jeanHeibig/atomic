@@ -13,8 +13,9 @@ python -m pip install -e ".[dev]"
 pytest
 ```
 
-The current milestone implements the bitboard and explosion primitives. It
-does not yet claim to generate every legal atomic-chess move.
+The current milestone implements bitboard and explosion primitives, compact
+moves, and FEN I/O. It does not yet claim to generate every legal atomic-chess
+move.
 
 See [`docs/bitboards.md`](docs/bitboards.md) and
 [`docs/specification.md`](docs/specification.md) for the conventions and rule
