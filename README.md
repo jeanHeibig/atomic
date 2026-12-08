@@ -15,7 +15,8 @@ pytest
 
 The current milestone implements bitboard and explosion primitives, compact
 moves, FEN I/O, and pseudo-legal move generation. Atomic king safety and fully
-legal move generation remain separate forthcoming layers.
+legal move generation remain separate forthcoming layers. Pseudo-legal moves
+can already be applied with complete atomic explosion semantics.
 
 See [`docs/bitboards.md`](docs/bitboards.md) and
 [`docs/specification.md`](docs/specification.md) for the conventions and rule
