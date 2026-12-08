@@ -21,7 +21,7 @@ class Color(IntEnum):
     BLACK = 1
 
     @property
-    def opposite(self) -> "Color":
+    def opposite(self) -> Color:
         return Color(self ^ 1)
 
 
@@ -72,7 +72,7 @@ class Position:
             raise ValueError("invalid move counters")
 
     @classmethod
-    def from_fen(cls, fen: str) -> "Position":
+    def from_fen(cls, fen: str) -> Position:
         """Build a position from a six-field FEN string."""
         from .fen import parse_fen
 

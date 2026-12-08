@@ -69,7 +69,7 @@ class Move:
         *,
         kind: MoveKind = MoveKind.NORMAL,
         promotion: PieceType | None = None,
-    ) -> "Move":
+    ) -> Move:
         if not 0 <= from_square < 64 or not 0 <= to_square < 64:
             raise ValueError("move squares must be in [0, 63]")
         kind = MoveKind(kind)
@@ -92,7 +92,7 @@ class Move:
     @classmethod
     def from_uci(
         cls, text: str, *, kind: MoveKind | None = None
-    ) -> "Move":
+    ) -> Move:
         """Parse UCI coordinate notation.
 
         UCI text alone identifies promotions, but not en-passant or castling;
