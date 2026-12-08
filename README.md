@@ -14,8 +14,8 @@ pytest
 ```
 
 The current milestone implements bitboard and explosion primitives, compact
-moves, and FEN I/O. It does not yet claim to generate every legal atomic-chess
-move.
+moves, FEN I/O, and pseudo-legal move generation. Atomic king safety and fully
+legal move generation remain separate forthcoming layers.
 
 See [`docs/bitboards.md`](docs/bitboards.md) and
 [`docs/specification.md`](docs/specification.md) for the conventions and rule
